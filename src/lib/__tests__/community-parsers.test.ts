@@ -25,6 +25,11 @@ type Expected = {
 };
 
 const COMMUNITY_PARSERS: Record<string, Expected> = {
+  "starling-csv.json": {
+    fixture: "parsers/starling-csv.csv",
+    rows: 3,
+    first: { postedAt: "2026-03-04", amountCents: -1235, description: "Sample Books, East Order A" },
+  },
   "example-debit-credit-semicolon.json": {
     fixture: "statements/example-savings-2026-01.csv",
     rows: 3,

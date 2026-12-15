@@ -72,7 +72,9 @@ Pennyloom's **Export** already leaves out the sample header, header signature, n
 
 ## Examples
 
-Both are built from the synthetic fixtures in `fixtures/statements/`, and a test imports each one and reads its fixture with it:
+Each parser has a synthetic fixture and a test that reads it:
+
+- [`starling-csv.json`](starling-csv.json): Starling Bank (UK), DD/MM/YYYY, signed GBP amounts, running balances and a description from Counter Party and Reference ([sample CSV](../fixtures/parsers/starling-csv.csv)).
 
 - [`example-greek-windows-1253.json`](example-greek-windows-1253.json): Greek headers in windows-1253, semicolons, DD/MM/YYYY, `1.234,56` amounts and a running balance (`example-greek-windows-1253.csv`).
 - [`example-debit-credit-semicolon.json`](example-debit-credit-semicolon.json): semicolons, separate debit and credit columns with decimal commas (`example-savings-2026-01.csv`).
