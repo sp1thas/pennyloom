@@ -1,0 +1,26 @@
+{
+  "format": "pennyloom-parser",
+  "version": 1,
+  "name": "Starling Bank (UK), GBP CSV",
+  "prompt": "Read a comma-separated Starling Bank statement with headers on the first row. Parse Date as DD/MM/YYYY. Keep the sign of Amount (GBP): payments out are negative and payments in are positive. Both Amount (GBP) and Balance (GBP) use a decimal point. Join Counter Party and Reference with a space for the description. Use Balance (GBP) as the running balance.",
+  "spec": {
+    "delimiter": ",",
+    "quoteChar": "\"",
+    "headerRow": 0,
+    "dataStartRow": 1,
+    "stopOnEmptyRow": false,
+    "columns": {
+      "date": "Date",
+      "amount": "Amount (GBP)",
+      "balance": "Balance (GBP)"
+    },
+    "dateFormat": "DD/MM/YYYY",
+    "decimalFormat": "dot",
+    "thousandsSeparator": "none",
+    "signConvention": "as-is",
+    "debitIsNegative": true,
+    "feeHandling": "ignore",
+    "currency": "GBP",
+    "descriptionTemplate": "{Counter Party} {Reference}"
+  }
+}

@@ -1,0 +1,4 @@
+Date,Counter Party,Reference,Type,Amount (GBP),Balance (GBP),Spending Category,Notes
+04/03/2026,"Sample Books, East",Order A,CARD,-12.35,87.65,Shopping,
+17/03/2026,Demo Transfer,Refund,FASTER PAYMENT,20.00,107.65,Income,
+18/03/2026,Example Cafe,,CARD,-4.50,103.15,Eating Out,"Coffee, cake"

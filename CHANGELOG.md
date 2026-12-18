@@ -5,6 +5,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- Starling Bank (UK) CSV parser for signed GBP amounts and running balances (#110).
 - Parser specs accept the date format `DD.MM.YY` (for example `02.01.26`), printed by several German exports (#112). Two-digit years read as 20xx for 00-69 and 19xx for 70-99, as `DD/MM/YY` already did. The spec guesser picks `DD.MM.YY` or `DD/MM/YY` when the sample dates have a two-digit year, and the parser-author prompt names the new format.
 
 ### Changed
