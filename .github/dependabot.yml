@@ -16,6 +16,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      # All codeql-action steps must stay on the same version.
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
   # Bumps the digest-pinned Node base image in the Dockerfile.
   - package-ecosystem: docker
     directory: /
