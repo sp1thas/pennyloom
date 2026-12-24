@@ -1,0 +1,25 @@
+{
+  "format": "pennyloom-parser",
+  "version": 1,
+  "name": "N26 account activity CSV",
+  "prompt": "Read the N26 web account activity layout introduced in 2023 as comma-separated CSV with double-quoted fields. The header is English in observed exports, including when the app is used in another language. The first row is the header and the data starts on the second row. The expected columns are Booking Date, Value Date, Partner Name, Partner Iban, Type, Payment Reference, Account Name, Amount (EUR), Original Amount, Original Currency, and Exchange Rate. Use Booking Date for the posted date and Value Date for the optional value date, both in YYYY-MM-DD. Use Partner Name as the counterparty and combine it with Payment Reference for the description, omitting either field when blank. Read the signed Amount (EUR) as euros with a decimal point and no thousands separator. Negative amounts are money out and positive amounts are money in. The original amount, original currency and exchange rate do not change the posted EUR amount. The IBAN, type and account name are supplementary fields. Skip blank lines and report rows with a blank Booking Date even when Value Date is present. Older layouts with Date/Payee, Datum/Empfänger or Date/Bénéficiaire headers are unsupported.",
+  "spec": {
+    "delimiter": ",",
+    "quoteChar": "\"",
+    "headerRow": 0,
+    "dataStartRow": 1,
+    "stopOnEmptyRow": false,
+    "columns": {
+      "date": "Booking Date",
+      "valueDate": "Value Date",
+      "counterparty": "Partner Name",
+      "amount": "Amount (EUR)"
+    },
+    "dateFormat": "YYYY-MM-DD",
+    "decimalFormat": "dot",
+    "thousandsSeparator": "none",
+    "signConvention": "as-is",
+    "descriptionTemplate": "{Partner Name} {Payment Reference}",
+    "currency": "EUR"
+  }
+}

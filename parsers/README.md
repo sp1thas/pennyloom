@@ -72,7 +72,8 @@ Pennyloom's **Export** already leaves out the sample header, header signature, n
 
 ## Examples
 
-Both are built from the synthetic fixtures in `fixtures/statements/`, and a test imports each one and reads its fixture with it:
+Each parser is tested with a synthetic statement:
 
 - [`example-greek-windows-1253.json`](example-greek-windows-1253.json): Greek headers in windows-1253, semicolons, DD/MM/YYYY, `1.234,56` amounts and a running balance (`example-greek-windows-1253.csv`).
 - [`example-debit-credit-semicolon.json`](example-debit-credit-semicolon.json): semicolons, separate debit and credit columns with decimal commas (`example-savings-2026-01.csv`).
+- [`n26-csv.json`](n26-csv.json): N26 account activity export (current layout with English headers in observed exports). Uses `Booking Date`, optional `Value Date`, and signed `Amount (EUR)`. The description joins the partner name and payment reference.
