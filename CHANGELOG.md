@@ -16,6 +16,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - The spec guesser now picks `MM/DD/YYYY` when the first sample date can only be month-first (for example `01/31/2026`); it used to answer `DD/MM/YYYY` there.
 
 ### Documentation
+- Pricing hypothesis survey pack for the cloud waitlist (#43): `docs/cloud/pricing-survey.md` holds the pre-registered decision rule, invitation email, questions and fielding checklist; `src/lib/cloud/pricing-survey.ts` and `scripts/pricing-survey.ts` summarise a local, email-free responses CSV into a Markdown aggregate (no raw comments, no real data in the repo), covered by synthetic tests. The survey still needs to be sent from MailerLite before #43 can be closed.
 - The install docs no longer say the beta image is missing from GHCR, and every quick start mentions the one-time setup code (from `docker compose logs`) or `PENNYLOOM_PASSWORD`.
 
 ## [0.9.0-beta.1] - 2026-12-10
