@@ -8,6 +8,7 @@ import { testMatcher } from "@/lib/rules/engine";
 import { localRuleProposal, type RuleProposal } from "@/lib/rules/propose";
 import { ruleTargets } from "@/lib/server/rules";
 import { bad, fail, json, readJson } from "@/lib/server/http";
+import { getVeilkeepFacts } from "@/lib/veilkeep/client";
 
 const bodySchema = z.object({
   transactionId: z.string().optional(),
@@ -43,6 +44,7 @@ export async function POST(request: Request) {
           amount: Math.abs(row.amountCents) / 100,
         })),
         existingRules: [],
+        veilkeepFacts: (await getVeilkeepFacts()).topics,
         model: body.model,
       };
       if (body.dryRun) return json({ dryRun: true, preflight: await preflight([proposeRuleRequest(input)]) });

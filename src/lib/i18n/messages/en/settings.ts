@@ -132,6 +132,33 @@ export const settings = {
   redactHint:
     "IBANs, card- and account-number-like digit runs, and the names you entered for accounts, people and the household are replaced with placeholders such as [IBAN_1] or [NAME_1]; the model's answer is restored locally. Merchant names stay visible. Transfers to family members become harder for the model to recognise, so expect a few more of them in the review queue.",
 
+  // Veilkeep (optional MCP household facts)
+  veilkeepTitle: "Veilkeep",
+  veilkeepDescription:
+    "Optionally read household facts from Veilkeep over MCP. Off by default; nothing is started while it is off.",
+  veilkeepOn: "on",
+  veilkeepOff: "off",
+  veilkeepEnable: "Use Veilkeep",
+  veilkeepEnableHint:
+    "When on, Pennyloom launches the command below as the server's user and reads only the allowed topics. Facts stay in memory and are never written to the database, backups or exports.",
+  veilkeepCommand: "Command",
+  veilkeepCommandHint:
+    "An absolute path is recommended (the one veilkeep doctor reports); uvx works too. Passed to the system directly, without a shell.",
+  veilkeepArgs: "Arguments",
+  veilkeepArgsHint:
+    "Separated on whitespace. Default serve; veilkeep-mcp with no arguments is equivalent.",
+  veilkeepTopics: "Allowed topics",
+  veilkeepTopicsHint:
+    "Comma-separated, e.g. family, finance, home. Pennyloom never reads a topic outside this list.",
+  veilkeepSave: "Save Veilkeep settings",
+  veilkeepSaved: "Saved",
+  veilkeepStatusTitle: "Status",
+  veilkeepLastError: "Last error: {error}",
+  veilkeepNoError: "No error recorded.",
+  veilkeepLastRead: "Last facts read {when}.",
+  veilkeepNeverRead: "No facts read yet.",
+  veilkeepCouldNotSave: "Could not save the Veilkeep settings",
+
   // Review behaviour
   reviewTitle: "Review behaviour",
   reviewDescription: "Auto-acceptance is off by default: the first time a merchant appears, you decide.",

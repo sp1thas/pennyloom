@@ -1,9 +1,10 @@
 import { z } from "zod";
 import { aiReady, getSettings, resolveBaseUrl, saveSettings } from "@/lib/settings";
-import { DEFAULT_MODELS, MODEL_TASKS, type Settings } from "@/lib/config";
+import { DEFAULT_MODELS, MODEL_TASKS, VEILKEEP_TOPIC_PATTERN, type Settings } from "@/lib/config";
 import { EndpointError, isOpenRouter, normalizeBaseUrl, sameOrigin } from "@/lib/ai/endpoint";
 import { fail, json, readJson } from "@/lib/server/http";
 import { LOCALES, LOCALE_COOKIE, PREFERENCE_COOKIE_MAX_AGE, THEMES, THEME_COOKIE } from "@/lib/i18n/config";
+import { disconnectVeilkeep } from "@/lib/veilkeep/client";
 
 const bodySchema = z.object({
   apiKey: z.string().max(300).optional(),
@@ -37,6 +38,14 @@ const bodySchema = z.object({
       rule: z.string().min(1),
     })
     .partial()
+    .optional(),
+  veilkeepEnabled: z.boolean().optional(),
+  veilkeepCommand: z.string().trim().min(1).max(500).optional(),
+  veilkeepArgs: z.string().max(500).optional(),
+  veilkeepTopics: z
+    .array(z.string().trim().min(1).max(60).regex(VEILKEEP_TOPIC_PATTERN, "Invalid topic name"))
+    .max(20)
+    .transform((topics) => [...new Set(topics)])
     .optional(),
 });
 
@@ -85,7 +94,17 @@ export async function PATCH(request: Request) {
       ...(body.locale !== undefined ? { locale: body.locale } : {}),
       ...(body.theme !== undefined ? { theme: body.theme } : {}),
       ...(body.models ?{ models: { ...current.models, ...body.models } } : {}),
+      ...(body.veilkeepEnabled !== undefined ? { veilkeepEnabled: body.veilkeepEnabled } : {}),
+      ...(body.veilkeepCommand !== undefined ? { veilkeepCommand: body.veilkeepCommand } : {}),
+      ...(body.veilkeepArgs !== undefined ? { veilkeepArgs: body.veilkeepArgs } : {}),
+      ...(body.veilkeepTopics !== undefined ? { veilkeepTopics: body.veilkeepTopics } : {}),
     });
+    const touchesVeilkeep =
+      body.veilkeepEnabled !== undefined ||
+      body.veilkeepCommand !== undefined ||
+      body.veilkeepArgs !== undefined ||
+      body.veilkeepTopics !== undefined;
+    if (touchesVeilkeep) await disconnectVeilkeep();
     const response = json({
       ...publicView(next),
       keyCleared: movesOrigin && body.apiKey === undefined && Boolean(current.apiKey),

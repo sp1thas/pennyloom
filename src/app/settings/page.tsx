@@ -17,6 +17,8 @@ import { AppearanceCard } from "./appearance-card";
 import { SecurityCard } from "./security-card";
 import { SESSION_COOKIE } from "@/lib/auth/session";
 import { listSessions } from "@/lib/auth/sessions";
+import { VeilkeepCard } from "./veilkeep-card";
+import { getVeilkeepFacts, getVeilkeepStatus } from "@/lib/veilkeep/client";
 
 export async function generateMetadata() {
   const t = await getT("settings");
@@ -60,6 +62,8 @@ export default async function SettingsPage() {
   const backups = backupOverview();
   const spend = usageSummary();
   const sessions = listSessions((await cookies()).get(SESSION_COOKIE)?.value);
+  if (settings.veilkeepEnabled) await getVeilkeepFacts(settings);
+  const veilkeepStatus = getVeilkeepStatus(settings);
 
   return (
     <>
@@ -98,6 +102,20 @@ export default async function SettingsPage() {
           effectiveBaseUrl={baseUrl}
           openRouter={openRouter}
           modelsError={modelsError}
+        />
+
+        <VeilkeepCard
+          initial={{
+            veilkeepEnabled: settings.veilkeepEnabled,
+            veilkeepCommand: settings.veilkeepCommand,
+            veilkeepArgs: settings.veilkeepArgs,
+            veilkeepTopics: settings.veilkeepTopics,
+          }}
+          status={{
+            enabled: veilkeepStatus.enabled,
+            lastError: veilkeepStatus.lastError,
+            lastSuccessAt: veilkeepStatus.lastSuccessAt,
+          }}
         />
 
         <UsageCard

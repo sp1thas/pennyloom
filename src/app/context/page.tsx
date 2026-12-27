@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { getT } from "@/lib/i18n/server";
-import { PageHeader } from "@/components/ui/primitives";
+import { Badge, Card, CardBody, CardHeader, PageHeader } from "@/components/ui/primitives";
 import { currentMonth } from "@/lib/context/budgets";
 import { listTokens, recentAudit } from "@/lib/mcp/tokens";
 import { budgetStatus, loadBudgets, loadHousehold, loadPeople } from "@/lib/server/context";
@@ -10,6 +10,7 @@ import { BudgetEditor } from "./budget-editor";
 import { HouseholdForm } from "./household-form";
 import { McpCard } from "./mcp-card";
 import { PersonCard } from "./person-card";
+import { getVeilkeepFacts } from "@/lib/veilkeep/client";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +28,7 @@ export default async function ContextPage() {
   const audit = recentAudit(8);
   const categories = terminalCategories();
   const t = await getT("context");
+  const veilkeep = await getVeilkeepFacts();
 
   const headerList = await headers();
   const host = headerList.get("host") ?? "localhost:3000";
@@ -42,6 +44,29 @@ export default async function ContextPage() {
       />
 
       <McpCard endpoint={endpoint} initialTokens={tokens} audit={audit} />
+
+      {veilkeep.enabled ? (
+        <Card className="mb-6">
+          <CardHeader
+            title={t("veilkeepTitle")}
+            description={t("veilkeepDescription")}
+            actions={<Badge tone="accent">{t("readOnly")}</Badge>}
+          />
+          <CardBody className="space-y-4">
+            {veilkeep.topics.length === 0 ? (
+              <p className="text-[12px] text-faint">{t("veilkeepEmpty")}</p>
+            ) : (
+              veilkeep.topics.map((fact) => (
+                <div key={fact.topic} className="rounded-lg border border-line bg-panel2/30 p-3">
+                  <h3 className="text-[11px] font-medium uppercase tracking-wider text-faint">{fact.topic}</h3>
+                  <p className="mt-1 whitespace-pre-wrap text-[12px] leading-relaxed text-ink">{fact.text}</p>
+                </div>
+              ))
+            )}
+            <p className="text-[11px] leading-relaxed text-faint">{t("veilkeepNotStored")}</p>
+          </CardBody>
+        </Card>
+      ) : null}
 
       <HouseholdForm
         household={{

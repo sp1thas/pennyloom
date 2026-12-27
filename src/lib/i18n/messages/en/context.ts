@@ -37,6 +37,13 @@ export const context = {
   couldNotCreateToken: "Could not create the token",
   couldNotRevokeToken: "Could not revoke the token",
 
+  // From Veilkeep (read-only facts)
+  veilkeepTitle: "From Veilkeep",
+  veilkeepDescription:
+    "Read-only household facts from Veilkeep, shown exactly as they go into model prompts. Placeholders such as {{PARTNER}} stay as written, and nothing here is stored in the database.",
+  veilkeepEmpty: "No facts were read from Veilkeep.",
+  veilkeepNotStored: "Not stored in Pennyloom; read from Veilkeep in memory only.",
+
   // Shared form words
   save: "Save",
   saved: "Saved",

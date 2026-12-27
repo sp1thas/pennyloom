@@ -4,6 +4,7 @@ import { preflight } from "@/lib/ai/preflight";
 import { accountLabel, loadAccounts, terminalCategories } from "@/lib/server/categories";
 import { loadRules } from "@/lib/server/rules";
 import { fail, json, readJson } from "@/lib/server/http";
+import { getVeilkeepFacts } from "@/lib/veilkeep/client";
 
 const bodySchema = z.object({
   prompt: z.string().min(3).max(2000),
@@ -23,6 +24,7 @@ export async function POST(request: Request) {
         .filter((rule) => rule.status !== "disabled")
         .slice(0, 20)
         .map((rule) => ({ prompt: rule.promptText, categoryPath: rule.categoryPath })),
+      veilkeepFacts: (await getVeilkeepFacts()).topics,
     };
     if (body.dryRun) return json({ dryRun: true, preflight: await preflight([improveRuleRequest(input)]) });
     return json(await improveRulePrompt(input));

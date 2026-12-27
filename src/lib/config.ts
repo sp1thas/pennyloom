@@ -35,6 +35,14 @@ export type Settings = {
   locale: Locale;
   /** UI colour theme: follow the system, or force light or dark. Also mirrored in a cookie. */
   theme: Theme;
+  /** Optional Veilkeep integration over MCP stdio; off by default. */
+  veilkeepEnabled: boolean;
+  /** Command to launch the Veilkeep MCP server (an absolute path is recommended). */
+  veilkeepCommand: string;
+  /** Arguments passed to the Veilkeep command, split on whitespace, no shell. */
+  veilkeepArgs: string;
+  /** Topics Pennyloom is allowed to read from Veilkeep. */
+  veilkeepTopics: string[];
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -49,4 +57,19 @@ export const DEFAULT_SETTINGS: Settings = {
   redactBeforeSending: false,
   locale: DEFAULT_LOCALE,
   theme: DEFAULT_THEME,
+  veilkeepEnabled: false,
+  veilkeepCommand: "veilkeep",
+  veilkeepArgs: "serve",
+  veilkeepTopics: ["family", "finance", "home"],
 };
+
+/** Splits the configured argument string without invoking a shell. */
+export function veilkeepArgsList(value: string): string[] {
+  return value
+    .split(/\s+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+/** Valid Veilkeep topic names: short slugs, never paths or free text. */
+export const VEILKEEP_TOPIC_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,59}$/;

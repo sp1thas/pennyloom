@@ -2,6 +2,7 @@ import { z } from "zod";
 import { chatJson, type ChatJsonArgs } from "./client";
 import { parserSpecSchema, type ParserSpec } from "@/lib/parser/spec";
 import { ruleMatcherSchema, type RuleMatcher } from "@/lib/rules/engine";
+import { veilkeepPromptFields, type VeilkeepFact } from "@/lib/veilkeep/facts";
 
 const PARSER_SYSTEM = `You are a parser author for a personal finance tool.
 You are given one CSV bank statement: its header, a few sample rows, the account it belongs to, and any notes the owner wrote.
@@ -118,6 +119,8 @@ export type CategorizeInput = {
   categoryPaths: string[];
   knownRules: { prompt: string; categoryPath: string }[];
   guidance?: string;
+  /** Allow-listed Veilkeep topics, read over MCP; omitted from the prompt when empty. */
+  veilkeepFacts?: VeilkeepFact[];
   model?: string;
 };
 
@@ -141,6 +144,7 @@ export function categorizeRequest(input: CategorizeInput): ChatJsonArgs<z.infer<
         allowedCategoryPaths: input.categoryPaths,
         authoredRules: input.knownRules.slice(0, 25),
         extraGuidance: input.guidance || "(none)",
+        ...veilkeepPromptFields(input.veilkeepFacts),
         transactions: input.transactions,
       },
       null,
@@ -199,6 +203,7 @@ export type CompileRuleInput = {
   instruction: string;
   categoryPaths: string[];
   accounts: { id: string; label: string }[];
+  veilkeepFacts?: VeilkeepFact[];
   model?: string;
 };
 
@@ -213,6 +218,7 @@ export function compileRuleRequest(input: CompileRuleInput): ChatJsonArgs<RuleDr
         ruleInPlainLanguage: input.instruction,
         allowedCategoryPaths: input.categoryPaths,
         accounts: input.accounts,
+        ...veilkeepPromptFields(input.veilkeepFacts),
       },
       null,
       2,
@@ -238,6 +244,7 @@ export type ProposeRuleInput = {
   categoryPath: string;
   examples: { description: string; counterparty: string; vendor: string | null; amount: number }[];
   existingRules: { prompt: string; categoryPath: string }[];
+  veilkeepFacts?: VeilkeepFact[];
   model?: string;
 };
 
@@ -256,6 +263,7 @@ example, without catching unrelated merchants. If the examples disagree with eac
         targetCategory: input.categoryPath,
         examplesApprovedByOwner: input.examples,
         existingRulesToAvoidDuplicating: input.existingRules.slice(0, 20),
+        ...veilkeepPromptFields(input.veilkeepFacts),
       },
       null,
       2,
@@ -297,6 +305,7 @@ export type ImproveRuleInput = {
   categories: string[];
   accounts: { id: string; label: string }[];
   existingRules: { prompt: string; categoryPath: string }[];
+  veilkeepFacts?: VeilkeepFact[];
   model?: string;
 };
 
@@ -315,6 +324,7 @@ export function improveRuleRequest(input: ImproveRuleInput): ChatJsonArgs<Improv
         allowedCategoryPaths: input.categories.slice(0, 120),
         accounts: input.accounts,
         existingRules: input.existingRules.slice(0, 20),
+        ...veilkeepPromptFields(input.veilkeepFacts),
       },
       null,
       2,

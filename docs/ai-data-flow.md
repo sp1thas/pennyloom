@@ -28,11 +28,17 @@ The preview and the real call come from the same function, `prepareChat` in `src
 
 | task | sent | not sent |
 | --- | --- | --- |
-| Categorise (`/api/suggest`) | per transaction: date, absolute amount, currency, bank description, counterparty; the allowed category paths; up to 25 approved rules (sentence and category); your optional guidance | account ids and names, balances, other transactions, anything your approved rules already settled |
+| Categorise (`/api/suggest`) | per transaction: date, absolute amount, currency, bank description, counterparty; the allowed category paths; up to 25 approved rules (sentence and category); your optional guidance; optional Veilkeep facts (see below) | account ids and names, balances, other transactions, anything your approved rules already settled |
 | Parser draft (`/api/parsers/generate`) | the statement header and up to 25 sample rows (cells cut at 120 characters), delimiter, the account's bank, person, type and currency, your notes, the heuristic first guess | the rest of the file |
-| Rules (`/api/rules/compile`, `improve`, `propose`) | the rule sentence, the category list, account labels, up to 20 existing rules, or up to 12 example descriptions, counterparties, vendors and amounts | the ledger |
+| Rules (`/api/rules/compile`, `improve`, `propose`) | the rule sentence, the category list, account labels, up to 20 existing rules, or up to 12 example descriptions, counterparties, vendors and amounts; optional Veilkeep facts (see below) | the ledger |
 
 Each request also carries a fixed system prompt and the JSON Schema of the expected answer. Where it goes is set in Settings → Model endpoint ([llm-endpoints.md](llm-endpoints.md)).
+
+## Optional Veilkeep facts
+
+When **Settings → Veilkeep → Use Veilkeep** is on (off by default), Pennyloom launches the configured Veilkeep MCP server over stdio and reads the topics on the owner's allow-list (default `family`, `finance`, `home`). Only `read_persona(topic)` and `search(query, topic)` are ever called, and only with an allow-listed topic; write tools are never called. Facts arrive with placeholders such as `{{PARTNER}}` and are passed into the categoriser and rule-prompt requests (compile, improve, propose) verbatim as a `Household facts (from Veilkeep)` block. Pennyloom's own transaction data is sent exactly as before; nothing goes from Pennyloom to Veilkeep. With the switch off, no process starts and the requests are unchanged.
+
+Veilkeep facts live in memory for five minutes and are never written to `db.sqlite`, config backups, exports or `/api/mcp`. The Context page shows them read-only under **From Veilkeep**, and Settings shows the last connection or tool error. A failed launch, crash or timeout leaves every AI task working without the facts.
 
 ## See it before it leaves
 

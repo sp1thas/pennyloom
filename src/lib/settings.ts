@@ -2,7 +2,13 @@ import { eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { settings } from "@/db/schema";
 import { OPENROUTER_BASE_URL, isOpenRouter, safeBaseUrl } from "./ai/endpoint";
-import { DEFAULT_MODELS, DEFAULT_SETTINGS, type ModelTask, type Settings } from "./config";
+import {
+  DEFAULT_MODELS,
+  DEFAULT_SETTINGS,
+  VEILKEEP_TOPIC_PATTERN,
+  type ModelTask,
+  type Settings,
+} from "./config";
 import { isLocale, isTheme } from "./i18n/config";
 
 function readAll(): Record<string, unknown> {
@@ -46,7 +52,24 @@ export function getSettings(): Settings {
     redactBeforeSending: Boolean(values.redactBeforeSending ?? DEFAULT_SETTINGS.redactBeforeSending),
     locale: isLocale(values.locale) ? values.locale : DEFAULT_SETTINGS.locale,
     theme: isTheme(values.theme) ? values.theme : DEFAULT_SETTINGS.theme,
+    veilkeepEnabled: Boolean(values.veilkeepEnabled ?? DEFAULT_SETTINGS.veilkeepEnabled),
+    veilkeepCommand:
+      typeof values.veilkeepCommand === "string" && values.veilkeepCommand.trim()
+        ? values.veilkeepCommand.trim()
+        : DEFAULT_SETTINGS.veilkeepCommand,
+    veilkeepArgs:
+      typeof values.veilkeepArgs === "string" ? values.veilkeepArgs : DEFAULT_SETTINGS.veilkeepArgs,
+    veilkeepTopics: readTopics(values.veilkeepTopics),
   };
+}
+
+function readTopics(value: unknown): string[] {
+  if (!Array.isArray(value)) return [...DEFAULT_SETTINGS.veilkeepTopics];
+  const topics = value
+    .filter((entry): entry is string => typeof entry === "string")
+    .map((entry) => entry.trim())
+    .filter((entry) => VEILKEEP_TOPIC_PATTERN.test(entry));
+  return [...new Set(topics)];
 }
 
 export function saveSettings(patch: Partial<Settings>): Settings {

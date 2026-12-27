@@ -256,6 +256,14 @@ Connecting a client:
 
 An advisor can therefore see the household frame, the ledger and the budget positions, and can recommend — but every change still happens in the UI, where the owner approves it.
 
+### Optional Veilkeep facts
+
+If you keep household facts (who is in the household, rent, routines) in [Veilkeep](https://github.com/sp1thas/veilkeep), Pennyloom can read them over MCP stdio so you do not type them twice. It is **off by default** under **Settings → Veilkeep**: enable it, then set the command (default `veilkeep`, an absolute path is recommended), arguments (default `serve`) and allowed topics (default `family`, `finance`, `home`). While the switch is off, no process is spawned and prompts are unchanged.
+
+- **Read-only and allow-listed.** Pennyloom only calls `read_persona(topic)` for topics on the list (`search(query, topic)` only with an allow-listed topic); write tools are never called.
+- **Placeholders stay placeholders.** Facts are added to the categoriser and rule-prompt requests as a `Household facts (from Veilkeep)` block with `{{PARTNER}}`-style placeholders intact. What reaches the model vendor is revealed in the same **What will be sent to the model** preview: those facts plus your ledger data as before; Veilkeep's vault values never leave Veilkeep. See [docs/ai-data-flow.md](docs/ai-data-flow.md).
+- **Shown and not stored.** The Context page lists the topics read under **From Veilkeep**; facts are cached in memory for five minutes and never written to `db.sqlite`, backups, exports or `/api/mcp`. Failures (missing command, timeout, crash) leave every AI task working without the facts and show the last error in Settings. Details in [docs/mcp.md](docs/mcp.md#optional-household-facts-from-veilkeep).
+
 ## Rules
 
 A rule is `{ prompt text, matcher, category, priority, status, provenance }`. The matcher supports `contains`, `equals`, `starts_with`, `regex`, amount comparisons, direction, and AND/OR composition. Rules run in priority order, then specificity; the tester reports matches, conflicts and samples before approval, and can apply the rule to matching rows already in the ledger.

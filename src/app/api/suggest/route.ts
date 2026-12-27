@@ -11,6 +11,7 @@ import { terminalCategories } from "@/lib/server/categories";
 import { loadRules } from "@/lib/server/rules";
 import { categorizeTransaction } from "@/lib/server/transactions";
 import { bad, fail, json, readJson } from "@/lib/server/http";
+import { getVeilkeepFacts } from "@/lib/veilkeep/client";
 
 const bodySchema = z.object({
   ids: z.array(z.string()).max(200).optional(),
@@ -70,6 +71,7 @@ export async function POST(request: Request) {
 
     if (body.dryRun) {
       const unmatched = matches.filter((match) => !match.rule).map((match) => match.row);
+      const veilkeepFacts = unmatched.length > 0 ? (await getVeilkeepFacts(settings)).topics : [];
       const requests = [];
       for (let start = 0; start < unmatched.length; start += CHUNK) {
         requests.push(
@@ -78,6 +80,7 @@ export async function POST(request: Request) {
             categoryPaths,
             knownRules,
             guidance: body.guidance,
+            veilkeepFacts,
             model: body.model,
           }),
         );
@@ -135,6 +138,7 @@ export async function POST(request: Request) {
     let applied = 0;
     let autoApproved = 0;
     const failures: string[] = [];
+    const veilkeepFacts = records.length > 0 ? (await getVeilkeepFacts(settings)).topics : [];
 
     for (let start = 0; start < records.length; start += CHUNK) {
       const slice = records.slice(start, start + CHUNK);
@@ -144,6 +148,7 @@ export async function POST(request: Request) {
           categoryPaths,
           knownRules,
           guidance: body.guidance,
+          veilkeepFacts,
           model: body.model,
         });
         model = result.model;

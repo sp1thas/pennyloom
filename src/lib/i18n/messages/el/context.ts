@@ -39,6 +39,13 @@ export const context: TranslationOf<typeof source> = {
   couldNotCreateToken: "Η δημιουργία του token απέτυχε",
   couldNotRevokeToken: "Η ανάκληση του token απέτυχε",
 
+  // From Veilkeep (read-only facts)
+  veilkeepTitle: "Από το Veilkeep",
+  veilkeepDescription:
+    "Στοιχεία νοικοκυριού από το Veilkeep μόνο για ανάγνωση, όπως ακριβώς μπαίνουν στις προτροπές του μοντέλου. Οι θέσεις όπως {{PARTNER}} μένουν ως έχουν και τίποτα εδώ δεν αποθηκεύεται στη βάση δεδομένων.",
+  veilkeepEmpty: "Δεν διαβάστηκαν στοιχεία από το Veilkeep.",
+  veilkeepNotStored: "Δεν αποθηκεύονται στο Pennyloom· διαβάζονται από το Veilkeep μόνο στη μνήμη.",
+
   save: "Αποθήκευση",
   saved: "Αποθηκεύτηκε",
   notSet: "Δεν έχει οριστεί",

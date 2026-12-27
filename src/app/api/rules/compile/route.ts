@@ -5,6 +5,7 @@ import { testMatcher, describeMatcher } from "@/lib/rules/engine";
 import { accountLabel, loadAccounts, terminalCategories } from "@/lib/server/categories";
 import { ruleTargets } from "@/lib/server/rules";
 import { bad, fail, json, readJson } from "@/lib/server/http";
+import { getVeilkeepFacts } from "@/lib/veilkeep/client";
 
 const bodySchema = z.object({
   instruction: z.string().min(5).max(2000),
@@ -23,6 +24,7 @@ export async function POST(request: Request) {
       instruction: body.instruction,
       categoryPaths: paths,
       accounts: loadAccounts().map((account) => ({ id: account.id, label: accountLabel(account) })),
+      veilkeepFacts: (await getVeilkeepFacts()).topics,
       model: body.model,
     };
     if (body.dryRun) return json({ dryRun: true, preflight: await preflight([compileRuleRequest(input)]) });
