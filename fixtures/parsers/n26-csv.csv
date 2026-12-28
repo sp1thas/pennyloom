@@ -1,0 +1,10 @@
+"Booking Date","Value Date","Partner Name","Partner Iban",Type,"Payment Reference","Account Name","Amount (EUR)","Original Amount","Original Currency","Exchange Rate"
+2026-02-05,2026-02-04,"North Loop, Fictional Goods",,"Presentment","Example order 01","Demo Account",-23.40,,,
+2026-02-06,2026-02-06,"Invented Payroll","0000000000000000","Credit Transfer","Example payroll","Demo Account",1234.56,,,
+2026-02-07,,"North Loop, Fictional Goods",,"Credit Transfer","Refund for order 01","Demo Account",6.75,,,
+2026-02-08,2026-02-08,"Example Service","0000000000000000","Direct Debit","Monthly fee","Demo Account",-1.05,,,
+2026-02-09,2026-02-08,"Overseas Example, Terminal",,"Presentment","Example FX purchase","Demo Account",-18.40,20.00,USD,0.92
+2026-02-10,2026-02-10,,,"Credit Transfer","Reference only transfer","Demo Account",5.00,,,
+2026-02-11,2026-02-11,"Sample Transit",,"Presentment",,"Demo Account",-2.05,,,
+,2026-02-12,"Invented Orchard",,"Presentment","Missing booking date","Demo Account",-81.29,,,
+2026-02-13,2026-02-12,"Fictional Workshop",,"Presentment","Example EUR purchase","Demo Account",-7.60,7.60,EUR,1
