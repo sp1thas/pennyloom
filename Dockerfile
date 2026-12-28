@@ -8,7 +8,7 @@
 # (Dependabot bumps it). Keep the two FROM lines identical.
 
 # ---- build: dependencies, native better-sqlite3, Next standalone output ----
-FROM node:26-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f AS build
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS build
 WORKDIR /src
 
 # Toolchain for node-gyp. Only in this stage; the runtime image has no compiler.
@@ -44,7 +44,7 @@ RUN PENNYLOOM_STANDALONE=1 npm run build \
  && cp -R fixtures/statements .next/standalone/fixtures/statements
 
 # ---- runtime ----
-FROM node:26-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f AS runtime
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS runtime
 
 LABEL org.opencontainers.image.title="Pennyloom" \
       org.opencontainers.image.description="Local-first bank statement categoriser (CSV/XLSX in, one categorised CSV out)" \
