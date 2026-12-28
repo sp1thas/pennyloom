@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { decodeText, fileToCsv, looksLikeSpreadsheet } from "@/lib/ingest/file-to-csv";
 import { applyParserSpec, hasBlockingAnomalies } from "@/lib/parser/apply";
@@ -14,7 +14,7 @@ import { DATE_FORMATS, parseAmountValue, parseDateValue } from "@/lib/parser/val
  */
 const RUNS = Number(process.env.FUZZ_RUNS) || 300;
 const SEED = process.env.FUZZ_SEED ? Number(process.env.FUZZ_SEED) : undefined;
-const params = (numRuns = RUNS): fc.Parameters<unknown> => ({ numRuns, seed: SEED, interruptAfterTimeLimit: 8_000 });
+const params = (numRuns = RUNS): fc.Parameters<unknown> => ({ numRuns, seed: SEED });
 const TIMEOUT = 20_000;
 
 /** Characters a statement is made of, weighted towards structure. */
